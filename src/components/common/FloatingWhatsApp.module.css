@@ -1,0 +1,73 @@
+.float {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #fff;
+  font-size: 1.75rem;
+  box-shadow: var(--shadow-float);
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.8);
+  pointer-events: none;
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.float:active {
+  transform: scale(0.94);
+  transition-duration: 0.1s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .visible:hover {
+    transform: scale(1.06);
+  }
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--whatsapp);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* O anel toca duas vezes ao aparecer e para */
+.visible .ring {
+  animation: ring 1.6s var(--ease-out) 0.4s 2;
+}
+
+@keyframes ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float {
+    transform: none;
+  }
+  .ring {
+    display: none;
+  }
+}

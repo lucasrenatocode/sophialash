@@ -1,0 +1,236 @@
+/* campo de rádio nativo, invisível mas focável */
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Cardápio (desktop) ---------- */
+.menu {
+  min-width: 0;
+}
+
+.hint {
+  margin-bottom: 0.5rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.group + .group {
+  margin-top: 2rem;
+}
+
+.groupTitle {
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-700);
+  padding-top: 0.25rem;
+}
+
+.groupDesc {
+  max-width: 30rem;
+  margin-top: 0.25rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.group ul {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Cada técnica é um botão: borda, fundo, seta e estado selecionado preenchido */
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0.6rem 0.9rem 0.6rem 1.1rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-md);
+  background: var(--ivory-50);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row:active {
+  transform: scale(0.985);
+}
+
+.row:has(.radio:focus-visible) {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 2px;
+}
+
+/* fundo escuro compartilhado: desliza de uma técnica para a outra */
+.fill {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: var(--espresso-900);
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.2s ease;
+}
+
+.chevron {
+  justify-self: end;
+  color: var(--gold-700);
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.2s ease;
+}
+
+.row[data-selected='true'] {
+  border-color: var(--espresso-900);
+}
+
+.row[data-selected='true'] .name {
+  color: var(--ivory-100);
+}
+
+.row[data-selected='true'] .price,
+.row[data-selected='true'] .chevron {
+  color: var(--gold-300);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--ivory-200);
+  color: var(--gold-700);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+}
+
+.row[data-selected='true'] .tag {
+  background: rgba(217, 183, 126, 0.18);
+  color: var(--gold-300);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row[data-selected='false']:hover {
+    border-color: var(--gold-500);
+    background: var(--ivory-100);
+  }
+
+  .row[data-selected='false']:hover .chevron {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- Chips (celular) ---------- */
+.chipsWrap {
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.25rem var(--gutter) 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chipGroup {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  scroll-snap-align: start;
+}
+
+.chipGroup + .chipGroup {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line-light);
+}
+
+.chipGroupTitle {
+  margin-right: 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--gold-700);
+  white-space: nowrap;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.16s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chip > span {
+  max-width: 15rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+.chip[data-selected='true'] {
+  background: var(--espresso-900);
+  border-color: var(--espresso-900);
+  color: var(--ivory-100);
+}
+
+.chip:has(.radio:focus-visible) {
+  outline: 2px solid var(--gold-700);
+  outline-offset: 2px;
+}

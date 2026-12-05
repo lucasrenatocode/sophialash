@@ -1,0 +1,60 @@
+:root {
+  /* === Espresso (chão escuro, tirado da cortina das fotos) === */
+  --espresso-950: #170f0b;
+  --espresso-900: #1f1510;
+  --espresso-800: #2b1d16;
+  --espresso-700: #3a2a21;
+
+  /* === Marfim (seções de leitura) === */
+  --ivory-50: #fbf7f0;
+  --ivory-100: #f5eee2;
+  --ivory-200: #eadfcb;
+  --ivory-300: #dccdb2;
+
+  /* === Dourado === */
+  --gold-300: #d9b77e; /* texto e acento sobre espresso (9.4:1) */
+  --gold-500: #b8915a; /* preenchimentos */
+  --gold-700: #7a5a2e; /* texto sobre marfim (5.5:1) */
+
+  --ink: #241a14;
+  --ink-soft: #5f5144; /* 6.6:1 sobre marfim */
+  --on-dark: #f5eee2;
+  --on-dark-soft: #bfb2a0; /* 8.6:1 sobre espresso */
+
+  --whatsapp: #1fa855;
+
+  /* Linhas */
+  --line-dark: rgba(245, 238, 226, 0.14);
+  --line-light: rgba(36, 26, 20, 0.14);
+
+  /* === Tipografia === */
+  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', 'Didot', Georgia, serif;
+  --font-body: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-hero: clamp(2.6rem, 1.4rem + 5.2vw, 5.4rem);
+  --fs-h2: clamp(2.1rem, 1.3rem + 3.2vw, 3.9rem);
+  --fs-h3: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  --fs-lead: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+
+  /* === Espaçamento === */
+  --space-section: clamp(4.5rem, 3rem + 7vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 3rem);
+  --container-max: 1200px;
+
+  /* === Raios === */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* === Sombra (única: usada só em elementos que flutuam) === */
+  --shadow-float: 0 18px 40px -12px rgba(0, 0, 0, 0.45), 0 4px 10px -4px rgba(0, 0, 0, 0.3);
+
+  /* === Movimento === */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --header-h: 4.5rem;
+}

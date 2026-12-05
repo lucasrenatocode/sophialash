@@ -1,0 +1,228 @@
+.viewer {
+  min-width: 0;
+}
+
+/* ---------- Moldura da foto ---------- */
+.frame {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--ivory-200);
+  touch-action: pan-y;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--ivory-200);
+}
+
+.slide:active {
+  cursor: grabbing;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-style: italic;
+  color: var(--gold-700);
+}
+
+.badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-300);
+  color: var(--espresso-900);
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  height: 38%;
+  background: linear-gradient(to top, rgba(23, 15, 11, 0.62), transparent);
+  pointer-events: none;
+}
+
+.counter {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.15rem;
+  z-index: 2;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ivory-50);
+  pointer-events: none;
+}
+
+.arrows {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.75rem; /* no topo: o botão flutuante do WhatsApp ocupa o canto inferior direito */
+  z-index: 2;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: rgba(251, 247, 240, 0.94);
+  color: var(--ink);
+  font-size: 1.35rem;
+  transition:
+    transform 0.16s var(--ease-out),
+    opacity 0.2s ease,
+    background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arrow:active:not(:disabled) {
+  transform: scale(0.92);
+  transition-duration: 0.1s;
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow:hover:not(:disabled) {
+    background: var(--ivory-50);
+    transform: scale(1.06);
+  }
+}
+
+/* ---------- Detalhe ---------- */
+.detail {
+  padding-top: 1.5rem;
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--fs-h3);
+  color: var(--ink);
+}
+
+.duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-700);
+  white-space: nowrap;
+}
+
+.description {
+  min-height: calc(1.65em * 4);
+  margin-top: 0.75rem;
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 1.25rem;
+  border-block: 1px solid var(--line-light);
+}
+
+.prices > div {
+  min-width: 0;
+  padding: 0.9rem 0;
+}
+
+.prices > div + div {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line-light);
+}
+
+.prices dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.prices dd {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.cta {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+@media (min-width: 600px) {
+  .cta {
+    width: auto;
+  }
+}
+
+@media (min-width: 960px) {
+  .viewer {
+    position: relative;
+  }
+
+  .frame {
+    aspect-ratio: 6 / 5;
+  }
+
+  .description {
+    min-height: calc(1.65em * 3);
+  }
+}
+
+/* Só fixa a coluna quando cabe inteira na altura da tela */
+@media (min-width: 960px) and (min-height: 860px) {
+  .viewer {
+    position: sticky;
+    top: calc(var(--header-h) + 1.25rem);
+  }
+}

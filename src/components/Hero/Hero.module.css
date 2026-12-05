@@ -1,0 +1,204 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: var(--espresso-900);
+  color: var(--on-dark);
+  overflow: clip;
+}
+
+/* ---------- Foto: sangra para o espresso pela borda ---------- */
+.photo {
+  position: relative;
+  z-index: -1;
+  margin: 0;
+  height: 52svh;
+  min-height: 21rem;
+  /* mobile: desvanece pela base */
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* ---------- Conteúdo ---------- */
+.grid {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  margin-top: -5.5rem;
+}
+
+.content {
+  max-width: 34rem;
+}
+
+.headline {
+  font-size: var(--fs-hero);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  color: var(--ivory-50);
+}
+
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* folga para descendentes do itálico não serem cortados */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.em {
+  font-style: italic;
+  color: var(--gold-300);
+}
+
+.roman {
+  font-style: normal;
+  color: var(--ivory-50);
+}
+
+.lead {
+  margin-top: 1.5rem;
+  max-width: 30rem;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--on-dark-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+  font-size: var(--fs-small);
+  color: var(--on-dark-soft);
+}
+
+.facts span:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.85rem;
+  border-radius: 50%;
+  background: var(--gold-500);
+  vertical-align: middle;
+}
+
+/* ---------- Desktop: foto à direita, texto à esquerda ---------- */
+@media (min-width: 900px) {
+  .hero {
+    display: block;
+    min-height: max(100svh, 40rem);
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 62%;
+    height: auto;
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%);
+    mask-image: linear-gradient(to right, transparent 0, #000 34%);
+  }
+
+  .photo img {
+    object-position: 50% 50%;
+  }
+
+  .grid {
+    display: flex;
+    min-height: max(100svh, 40rem);
+    margin-top: 0;
+    justify-content: center;
+    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .content {
+    max-width: 38rem;
+  }
+
+  .headline {
+    font-size: clamp(3rem, 0.6rem + 3.6vw, 4.4rem);
+  }
+}
+
+@media (max-width: 899px) {
+  .headline {
+    font-size: clamp(2.2rem, 0.9rem + 7vw, 3rem);
+  }
+
+  .lead {
+    margin-top: 1.1rem;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .actions > * {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    will-change: auto;
+  }
+}
+
+/* Telas muito estreitas: botões empilhados, largura total */
+@media (max-width: 380px) {
+  .actions {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+
+  .actions > * {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Faixa escura no topo da foto: mantém logo e menu legíveis sobre a parede clara */
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8rem;
+  background: linear-gradient(to bottom, rgba(23, 15, 11, 0.82), rgba(23, 15, 11, 0));
+  pointer-events: none;
+}
