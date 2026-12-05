@@ -6,7 +6,6 @@ export interface LashService {
   description: string;
   applicationPrice: number;
   maintenancePrice: number;
-  durationLabel: string;
   featured?: boolean;
   image: string;
   /** Ponto de foco da foto no recorte quadrado (CSS object-position). Padrão: centro. */

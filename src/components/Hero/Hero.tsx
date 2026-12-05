@@ -15,8 +15,6 @@ const HEADLINE: Word[] = [
   { text: 'um' },
   { text: 'olhar' },
   { text: 'marcante' },
-  { text: 'e' },
-  { text: 'elegante' },
   { text: 'todos', em: true },
   { text: 'os', em: true },
   { text: 'dias', em: true, after: ',' },
@@ -74,11 +72,6 @@ const Hero = () => {
               </span>
             ))}
           </h1>
-
-          <motion.p className={styles.lead} {...fade(0.55)}>
-            Atendimento personalizado, técnicas modernas e resultados naturais que valorizam a sua beleza — do Volume
-            Brasileiro ao Mega Fox.
-          </motion.p>
 
           <motion.div className={styles.actions} {...fade(0.7)}>
             <Button href="#contato" variant="gold" size="lg">
