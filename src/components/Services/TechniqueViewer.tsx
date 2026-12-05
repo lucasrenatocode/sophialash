@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, type PanInfo, type Variants } from 'framer-motion';
-import { HiOutlineClock, HiArrowLongLeft, HiArrowLongRight } from 'react-icons/hi2';
+import {HiArrowLongLeft, HiArrowLongRight } from 'react-icons/hi2';
 import { FaWhatsapp } from 'react-icons/fa';
 import type { LashService } from '../../data/types';
 import Button from '../common/Button';
@@ -120,11 +120,6 @@ const TechniqueViewer = ({ flat, index, direction, onSelect }: TechniqueViewerPr
         >
           <div className={styles.titleRow}>
             <h3 className={styles.name}>{service.name}</h3>
-            <p className={`${styles.duration} tnum`}>
-              <HiOutlineClock aria-hidden="true" />
-              <span className="sr-only">Duração: </span>
-              {service.durationLabel}
-            </p>
           </div>
 
           <p className={styles.description}>{service.description}</p>
