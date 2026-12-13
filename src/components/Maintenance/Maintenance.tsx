@@ -57,7 +57,7 @@ const Maintenance = () => {
               <h3>A cada 15 a 21 dias</h3>
               <p>
                 Prazo recomendado para realizar a manutenção, repondo os fios que caíram naturalmente. Valor da
-                manutenção a partir de R$&nbsp;50, conforme a técnica escolhida na aplicação original.
+                manutenção a partir de R$&nbsp;65, conforme a técnica escolhida na aplicação original.
               </p>
             </li>
             <li className={styles.step}>
