@@ -33,7 +33,6 @@ const fade = (delay: number, rise = 12) => ({
 
 const Hero = () => {
   const { getLink } = useWhatsApp();
-  const fromPrice = Math.min(...ALL_SERVICES.map((s) => s.applicationPrice));
 
   return (
     <section id="topo" className={styles.hero}>
@@ -84,7 +83,7 @@ const Hero = () => {
 
           <motion.p className={styles.facts} {...fade(0.85, 0)}>
             <span>{ALL_SERVICES.length} técnicas</span>
-            <span>aplicação a partir de R$&nbsp;{fromPrice}</span>
+            <span>aplicação a partir de R$&nbsp;65</span>
             <span>manutenção a cada 15 a 21 dias</span>
           </motion.p>
         </div>
